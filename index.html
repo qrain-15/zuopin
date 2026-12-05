@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="孙煜琰 AIGC 视觉作品集：6 部 AI 短剧，以及人物、场景、绘画与 3D 打印作品。">
+  <meta name="theme-color" content="#211a16">
+  <title>孙煜琰 SUN YUYAN — AIGC 视觉创作者</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23211a16'/%3E%3Cpath d='M15 18h34v7H22v7h22v7H22v7h27v7H15z' fill='%23b38a63'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #211a16;
+      --ink-soft: #2b231d;
+      --paper: #f3ede4;
+      --paper-deep: #e5dacb;
+      --white: #fffaf3;
+      --muted: #776a5f;
+      --dark-muted: #bdad9c;
+      --line: #d4c5b4;
+      --dark-line: #4a3c32;
+      --accent: #b38a63;
+      --accent-light: #d7b790;
+      --accent-deep: #7a5135;
+      --shell: min(1380px, calc(100vw - 96px));
+      --header-h: 76px;
+      --sans: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    body.nav-open, body.modal-open { overflow: hidden; }
+    ::selection { color: var(--ink); background: var(--accent); }
+    a { color: inherit; text-decoration: none; }
+    button { color: inherit; font: inherit; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p, figure { margin: 0; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .shell { width: var(--shell); margin-inline: auto; }
+    .skip-link {
+      position: fixed; z-index: 1000; top: 12px; left: 12px;
+      padding: 10px 16px; color: var(--ink); background: var(--accent);
+      transform: translateY(-160%);
+    }
+    .skip-link:focus { transform: none; }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; line-height: 1.5;
+      letter-spacing: .18em; text-transform: uppercase;
+    }
+    .arrow { display: inline-block; transition: transform .25s ease; }
+    a:hover .arrow, button:hover .arrow { transform: translate(3px, -3px); }
+    .scroll-progress { position: fixed; z-index: 150; inset: 0 0 auto; height: 3px; pointer-events: none; }
+    .scroll-progress span { display: block; width: 100%; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+
+    /* Navigation */
+    .site-header {
+      position: fixed; z-index: 100; inset: 3px 0 auto; height: var(--header-h);
+      color: var(--white); background: rgba(33, 26, 22, .9);
+      border-bottom: 1px solid rgba(255, 255, 255, .1);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .header-inner { width: var(--shell); height: 100%; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 13px; min-height: 48px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 40px; height: 40px;
+      color: var(--ink); background: var(--accent); border-radius: 50%;
+      font-size: 12px; font-weight: 800; letter-spacing: -.05em;
+    }
+    .brand-name { font-size: 12px; font-weight: 600; line-height: 1.35; letter-spacing: .12em; }
+    .brand-name small { display: block; color: var(--dark-muted); font-size: 9px; font-weight: 500; letter-spacing: .15em; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 48px; color: var(--dark-muted); font-size: 13px; }
+    .nav-link::after { content: ""; position: absolute; right: 0; bottom: 5px; left: 0; height: 1px; background: var(--accent); transform: scaleX(0); transition: transform .25s ease; }
+    .nav-link:hover, .nav-link.active { color: var(--white); }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+    .header-resume {
+      display: inline-flex; align-items: center; justify-content: center; gap: 20px;
+      min-height: 42px; padding: 0 18px; border: 1px solid #6c5a4c; border-radius: 99px;
+      font-size: 12px; transition: color .2s, background .2s, border-color .2s;
+    }
+    .header-resume:hover { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    .menu-toggle { display: none; width: 48px; height: 48px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .menu-toggle span { display: block; width: 25px; height: 1px; margin: 7px auto; background: var(--white); transition: transform .25s ease; }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: 100svh; padding: calc(var(--header-h) + 68px) 0 42px;
+      display: flex; align-items: center; color: var(--white); background: var(--ink); overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16;
+      background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    .hero::after { content: ""; position: absolute; width: 640px; height: 640px; top: -260px; left: -200px; background: radial-gradient(circle, rgba(179,138,99,.2), transparent 68%); pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); gap: clamp(46px, 6vw, 96px); align-items: center; }
+    .hero-copy { padding: 30px 0; }
+    .hero-copy > .eyebrow { display: flex; align-items: center; gap: 12px; color: var(--dark-muted); }
+    .hero-copy > .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+    .hero-title { margin: 28px 0 30px; font-size: clamp(4.3rem, 7.2vw, 7rem); font-weight: 600; line-height: 1.05; letter-spacing: -.07em; }
+    .hero-title span { display: block; }
+    .hero-title .hero-serif { margin-top: .08em; color: var(--accent); font-family: var(--serif); font-weight: 400; letter-spacing: -.09em; }
+    .hero-role { margin-bottom: 18px; color: var(--white); font-size: 13px; font-weight: 600; letter-spacing: .2em; }
+    .hero-description { max-width: 520px; color: var(--dark-muted); font-size: 15px; line-height: 1.95; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 30px;
+      min-height: 52px; padding: 0 23px; border: 1px solid transparent; border-radius: 99px;
+      font-size: 13px; font-weight: 600; transition: color .25s, background .25s, border-color .25s, transform .25s;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-accent { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    .button-accent:hover { background: var(--accent-light); border-color: var(--accent-light); }
+    .button-ghost { color: var(--white); border-color: #625244; background: transparent; }
+    .button-ghost:hover { border-color: var(--white); }
+    .button-dark { color: var(--white); background: var(--ink); border-color: var(--ink); }
+    .button-dark:hover { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+    .availability { display: flex; align-items: center; gap: 9px; margin-top: 26px; color: var(--dark-muted); font-size: 11px; letter-spacing: .08em; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #d3b489; box-shadow: 0 0 0 5px rgba(211,180,137,.12); }
+    .hero-gallery { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1.25fr) minmax(0, .75fr); gap: 12px; height: clamp(480px, 62svh, 590px); min-height: 0; }
+    .hero-cell { position: relative; min-width: 0; min-height: 0; border: 1px solid #5a493c; border-radius: 3px; overflow: hidden; background: #332a24; }
+    .hero-cell-main { grid-column: 1 / -1; }
+    .hero-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .hero-cell:hover img { transform: scale(1.025); }
+    .hero-cell-main img { object-position: center; }
+    .hero-character img { object-position: 16% center; }
+    .hero-cell::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(22,16,12,.72)); pointer-events: none; }
+    .hero-cell-label { position: absolute; z-index: 1; right: 16px; bottom: 14px; left: 16px; display: flex; justify-content: space-between; gap: 10px; color: #f9f1e7; font-size: 9px; font-weight: 600; letter-spacing: .15em; }
+    .hero-cell-label span:last-child { color: #d6c7b7; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 54px; padding-top: 24px; border-top: 1px solid var(--dark-line); }
+    .hero-stat { display: flex; align-items: baseline; gap: 12px; }
+    .hero-stat strong { color: var(--white); font-size: 28px; font-weight: 500; line-height: 1; letter-spacing: -.05em; }
+    .hero-stat span { color: var(--dark-muted); font-size: 11px; letter-spacing: .1em; }
+    .hero-stat:last-child { justify-content: flex-end; }
+
+    .ticker { color: var(--ink); background: var(--accent); border-block: 1px solid var(--ink); overflow: hidden; }
+    .ticker-track { display: flex; width: max-content; animation: ticker 30s linear infinite; }
+    .ticker-group { display: flex; flex-shrink: 0; }
+    .ticker span { display: inline-flex; align-items: center; gap: 26px; padding: 15px 24px; font-size: 11px; font-weight: 700; letter-spacing: .12em; white-space: nowrap; }
+    .ticker span::after { content: "✳"; font-size: 15px; }
+
+    /* Gallery structure */
+    .light-section { background: var(--paper); }
+    .works-intro { padding: clamp(90px, 10vw, 146px) 0 56px; }
+    .intro-grid { display: grid; grid-template-columns: 1.45fr .55fr; gap: 60px; align-items: end; }
+    .section-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; color: var(--muted); }
+    .section-kicker b { color: var(--accent-deep); font-weight: 600; }
+    .display-title { max-width: 920px; font-size: clamp(3.3rem, 7.2vw, 7rem); font-weight: 500; line-height: .98; letter-spacing: -.07em; }
+    .display-title em { display: block; margin-top: .12em; font-family: var(--serif); font-weight: 400; font-style: normal; }
+    .intro-note { max-width: 380px; padding-bottom: 6px; color: var(--muted); font-size: 14px; line-height: 1.95; }
+    .intro-note strong { color: var(--ink); font-weight: 500; }
+    .category-nav { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .category-nav a { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 12px; transition: color .2s, background .2s, border-color .2s; }
+    .category-nav a span { color: var(--accent-deep); font-size: 9px; }
+    .category-nav a:hover span { color: var(--accent-light); }
+    .category-nav a:hover { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+    .work-section { padding: 58px 0 clamp(96px, 10vw, 146px); }
+    .work-section + .work-section { padding-top: 0; }
+    .section-head { display: grid; grid-template-columns: 94px minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: 42px; padding-top: 25px; border-top: 1px solid var(--ink); }
+    .section-number { align-self: start; color: var(--accent-deep); font-size: 12px; font-weight: 600; letter-spacing: .12em; }
+    .drama-section .section-number { color: var(--accent-light); }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3.7rem); font-weight: 500; line-height: 1.1; letter-spacing: -.055em; }
+    .section-head h2 small { display: block; margin-top: 10px; color: var(--muted); font-size: 10px; font-weight: 500; letter-spacing: .18em; }
+    .section-count { padding-bottom: 4px; color: var(--muted); font-size: 10px; letter-spacing: .16em; }
+    .work-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 22px; }
+    .work-card { min-width: 0; }
+    .work-card.feature { grid-column: 1 / -1; }
+    .media-frame {
+      position: relative; display: block; width: 100%; aspect-ratio: var(--ratio, 16 / 10);
+      padding: 0; border: 1px solid #d5c5b4; border-radius: 3px; overflow: hidden;
+      background: #e6dccf; cursor: zoom-in;
+    }
+    .media-frame img { width: 100%; height: 100%; object-fit: contain; transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .3s; }
+    .media-frame:hover img { transform: scale(1.012); filter: brightness(.97); }
+    .zoom-badge {
+      position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center;
+      width: 36px; height: 36px; color: var(--white); background: rgba(33,26,22,.84);
+      border: 1px solid rgba(255,255,255,.24); border-radius: 50%; font-size: 19px; font-weight: 300;
+      opacity: .82; transition: color .2s, background .2s, opacity .2s, transform .2s;
+    }
+    .media-frame:hover .zoom-badge { color: var(--ink); background: var(--accent); opacity: 1; transform: rotate(90deg); }
+    .work-card figcaption { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-top: 13px; }
+    .card-title { font-size: 14px; font-weight: 500; line-height: 1.6; }
+    .card-meta { flex-shrink: 0; padding-top: 3px; color: var(--muted); font-size: 9px; letter-spacing: .13em; text-align: right; }
+    .panorama { grid-column: 1 / -1; }
+
+    /* Short dramas */
+    .drama-section { padding: clamp(90px, 10vw, 144px) 0; color: var(--white); background: var(--ink); }
+    .drama-section .section-head { border-color: #5b493b; }
+    .drama-section .section-head h2 small, .drama-section .section-count { color: var(--dark-muted); }
+    .drama-heading-row { display: grid; grid-template-columns: 1fr 360px; gap: 50px; align-items: end; margin-bottom: 48px; }
+    .drama-heading-row .section-head { margin: 0; }
+    .drama-note { padding-bottom: 5px; color: var(--dark-muted); font-size: 13px; line-height: 1.9; }
+    .drama-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px 22px; }
+    .drama-card { display: block; min-width: 0; }
+    .drama-poster { position: relative; aspect-ratio: 400 / 572; border-radius: 3px; overflow: hidden; background: #342a23; }
+    .drama-poster::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(18,13,10,.65)); pointer-events: none; }
+    .drama-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .3s; }
+    .drama-card:hover .drama-poster img { transform: scale(1.035); filter: brightness(.84); }
+    .film-index { position: absolute; z-index: 2; top: 14px; left: 14px; padding: 5px 9px; color: var(--white); background: rgba(33,26,22,.72); border: 1px solid rgba(255,255,255,.22); border-radius: 99px; backdrop-filter: blur(8px); font-size: 9px; letter-spacing: .14em; }
+    .play-button { position: absolute; z-index: 2; right: 16px; bottom: 16px; display: grid; place-items: center; width: 48px; height: 48px; color: var(--ink); background: var(--accent); border-radius: 50%; transition: transform .3s, background .3s; }
+    .play-button::before { content: ""; margin-left: 3px; border-top: 6px solid transparent; border-bottom: 6px solid transparent; border-left: 9px solid currentColor; }
+    .drama-card:hover .play-button { transform: scale(1.1); background: var(--white); }
+    .drama-info { padding-top: 16px; }
+    .drama-info h3 { min-height: 3.3em; font-size: 16px; font-weight: 500; line-height: 1.65; }
+    .drama-meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 11px; border-top: 1px solid var(--dark-line); color: var(--dark-muted); font-size: 10px; letter-spacing: .09em; }
+    .drama-meta span:last-child { color: var(--accent-light); }
+
+    /* Mixed ratio design grids */
+    .poster-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 42px 22px; }
+    .poster-grid .work-card { grid-column: span 6; }
+    .poster-grid .portrait { grid-column: span 6; max-width: 560px; width: 100%; justify-self: center; }
+    .ip-grid .media-frame { background: #e1d5c6; }
+    .masonry { columns: 3; column-gap: 22px; }
+    .masonry .work-card { break-inside: avoid; margin-bottom: 38px; }
+    .masonry .media-frame { aspect-ratio: var(--ratio); }
+    .masonry .work-card figcaption { padding-bottom: 4px; }
+    .process-label { display: inline-block; margin-right: 10px; color: var(--accent-deep); }
+
+    /* About */
+    .about-section { padding: clamp(96px, 11vw, 156px) 0; color: var(--white); background: var(--ink-soft); }
+    .about-intro { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; margin-bottom: 84px; }
+    .about-intro .section-kicker { color: var(--dark-muted); }
+    .about-section .section-kicker b { color: var(--accent-light); }
+    .contact-section .section-kicker b { color: var(--ink); }
+    .about-quote { max-width: 920px; font-family: var(--serif); font-size: clamp(2.2rem, 4.8vw, 4.7rem); line-height: 1.35; letter-spacing: -.045em; }
+    .about-quote em { color: var(--accent); font-style: normal; }
+    .about-description { max-width: 600px; margin-top: 28px; color: var(--dark-muted); font-size: 14px; line-height: 2; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(44px, 7vw, 96px); }
+    .about-block-title { margin-bottom: 24px; padding-bottom: 14px; border-bottom: 1px solid #58473a; color: var(--dark-muted); font-size: 10px; font-weight: 500; letter-spacing: .17em; }
+    .education-item { display: grid; grid-template-columns: 116px 1fr; gap: 22px; padding: 25px 0; border-bottom: 1px solid #473a31; }
+    .education-item time { color: var(--dark-muted); font-size: 11px; line-height: 1.8; }
+    .education-item h3 { margin-bottom: 5px; font-size: 18px; font-weight: 500; }
+    .education-item p { color: var(--dark-muted); font-size: 13px; }
+    .education-item .rank { margin-top: 9px; color: var(--accent-light); font-size: 11px; }
+    .skill-list li { display: grid; grid-template-columns: 28px 1fr; gap: 15px; padding: 18px 0; border-bottom: 1px solid #473a31; }
+    .skill-list li > span { color: var(--accent-light); font-size: 10px; }
+    .skill-list h3 { margin-bottom: 5px; font-size: 14px; font-weight: 500; }
+    .skill-list p { color: var(--dark-muted); font-size: 12px; line-height: 1.8; }
+    .experience-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 70px; }
+    .experience-card { display: grid; grid-template-columns: 132px 1fr; gap: 20px; padding: 26px; border: 1px solid #59483b; border-radius: 3px; }
+    .experience-card time { color: var(--accent-light); font-size: 11px; }
+    .experience-card h3 { font-size: 15px; font-weight: 500; }
+    .experience-card p { margin-top: 5px; color: var(--dark-muted); font-size: 12px; }
+
+    /* Contact */
+    .contact-section { padding: clamp(90px, 11vw, 150px) 0 34px; color: var(--ink); background: var(--accent); }
+    .contact-top { display: grid; grid-template-columns: .65fr 1.35fr; gap: 56px; align-items: start; }
+    .contact-top .section-kicker { color: rgba(33,26,22,.66); }
+    .contact-title { font-size: clamp(3.6rem, 8.4vw, 8.2rem); font-weight: 600; line-height: .98; letter-spacing: -.08em; }
+    .contact-title em { display: block; font-family: var(--serif); font-weight: 400; font-style: normal; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.25fr .85fr; gap: 34px; margin-top: 76px; padding-top: 27px; border-top: 1px solid rgba(33,26,22,.45); }
+    .contact-label { display: block; margin-bottom: 14px; color: rgba(33,26,22,.65); font-size: 9px; font-weight: 600; letter-spacing: .17em; }
+    .contact-value { display: inline-flex; align-items: center; min-height: 42px; font-size: clamp(1rem, 1.8vw, 1.35rem); font-weight: 600; letter-spacing: -.025em; overflow-wrap: anywhere; }
+    a.contact-value:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .contact-note { margin-top: 5px; color: rgba(33,26,22,.66); font-size: 11px; }
+    .contact-resume .button { margin-top: 0; }
+    .footer { display: flex; justify-content: space-between; gap: 24px; margin-top: 96px; padding-top: 20px; border-top: 1px solid rgba(33,26,22,.3); color: rgba(33,26,22,.65); font-size: 9px; letter-spacing: .12em; }
+    .back-top { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink); }
+
+    /* Lightbox */
+    .lightbox { width: min(1240px, calc(100vw - 42px)); max-width: none; max-height: calc(100svh - 36px); padding: 0; border: 0; color: var(--white); background: transparent; overflow: visible; }
+    .lightbox::backdrop { background: rgba(7,9,7,.96); backdrop-filter: blur(10px); }
+    .lightbox-inner { display: flex; flex-direction: column; align-items: center; }
+    .lightbox-stage { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+    .lightbox-stage img { max-width: 100%; max-height: calc(100svh - 122px); object-fit: contain; box-shadow: 0 22px 70px rgba(0,0,0,.35); }
+    .lightbox-caption { display: flex; justify-content: space-between; gap: 24px; width: 100%; margin-top: 14px; color: var(--dark-muted); font-size: 12px; }
+    .lightbox-count { flex-shrink: 0; color: var(--accent-light); font-size: 10px; letter-spacing: .12em; }
+    .lightbox-close, .lightbox-nav { position: fixed; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; color: var(--white); background: #30261f; border: 1px solid #74604e; border-radius: 50%; cursor: pointer; transition: color .2s, background .2s; }
+    .lightbox-close:hover, .lightbox-nav:hover { color: var(--ink); background: var(--accent); }
+    .lightbox-close { top: 20px; right: 20px; font-size: 24px; font-weight: 300; }
+    .lightbox-nav { top: 50%; font-size: 21px; transform: translateY(-50%); }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+
+    @keyframes ticker { to { transform: translateX(-50%); } }
+    @keyframes hero-in { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+    .hero-copy { animation: hero-in .8s .1s both cubic-bezier(.2,.7,.2,1); }
+    .hero-gallery { animation: hero-in .9s .25s both cubic-bezier(.2,.7,.2,1); }
+
+    @media (max-width: 1100px) {
+      :root { --shell: calc(100vw - 56px); }
+      .nav-links { gap: 24px; }
+      .hero { align-items: flex-start; }
+      .hero-layout { grid-template-columns: 1fr 1fr; gap: 36px; }
+      .hero-title { font-size: clamp(3.6rem, 7.4vw, 5.4rem); }
+      .hero-gallery { height: 520px; min-height: 0; grid-template-rows: minmax(0, 1.15fr) minmax(0, .85fr); }
+      .hero-stat { flex-direction: column; gap: 8px; }
+      .intro-grid { grid-template-columns: 1.2fr .8fr; gap: 40px; }
+      .drama-heading-row { grid-template-columns: 1fr 280px; }
+      .masonry { columns: 2; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr 1.25fr; }
+      .contact-resume { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 820px) {
+      :root { --shell: calc(100vw - 40px); --header-h: 68px; }
+      html { scroll-padding-top: 78px; }
+      .brand-name { display: none; }
+      .menu-toggle { display: block; position: relative; z-index: 102; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+      .nav-links {
+        position: fixed; z-index: 101; inset: -3px 0 auto; min-height: 100svh;
+        display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px;
+        padding: 90px max(24px, calc((100vw - var(--shell)) / 2)); background: var(--ink);
+        opacity: 0; visibility: hidden; transform: translateY(-12px); transition: opacity .25s, transform .25s, visibility .25s;
+      }
+      .nav-links.open { opacity: 1; visibility: visible; transform: none; }
+      .nav-link { width: 100%; min-height: 68px; border-bottom: 1px solid var(--dark-line); font-size: 24px; }
+      .nav-link::after { display: none; }
+      .header-resume { margin-left: auto; }
+      .hero { min-height: auto; padding-top: calc(var(--header-h) + 52px); }
+      .hero-layout { grid-template-columns: 1fr; gap: 46px; }
+      .hero-copy { padding: 0; }
+      .hero-title { font-size: clamp(4rem, 13vw, 6.4rem); }
+      .hero-description { max-width: 620px; }
+      .hero-gallery { height: 560px; min-height: 0; }
+      .hero-stats { margin-top: 42px; }
+      .hero-stat { flex-direction: row; }
+      .hero-stat:last-child { justify-content: flex-start; }
+      .intro-grid { grid-template-columns: 1fr; gap: 32px; }
+      .intro-note { max-width: 580px; }
+      .section-head { grid-template-columns: 62px 1fr auto; gap: 14px; }
+      .drama-heading-row { grid-template-columns: 1fr; gap: 24px; }
+      .drama-note { max-width: 560px; }
+      .drama-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-intro { grid-template-columns: 1fr; gap: 22px; margin-bottom: 62px; }
+      .about-grid { grid-template-columns: 1fr; gap: 58px; }
+      .contact-top { grid-template-columns: 1fr; gap: 20px; }
+      .lightbox-nav { top: auto; bottom: 18px; transform: none; }
+      .lightbox-prev { left: calc(50% - 58px); }
+      .lightbox-next { right: calc(50% - 58px); }
+      .lightbox-stage img { max-height: calc(100svh - 178px); }
+      .lightbox-caption { padding: 0 54px; text-align: center; justify-content: center; }
+      .lightbox-count { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      :root { --shell: calc(100vw - 32px); }
+      .header-resume { display: none; }
+      .hero { padding-bottom: 30px; }
+      .hero-title { margin: 24px 0; font-size: clamp(3.5rem, 17vw, 5.4rem); }
+      .hero-role { font-size: 10px; letter-spacing: .16em; }
+      .hero-description { font-size: 14px; }
+      .hero-actions { gap: 10px; }
+      .hero-actions .button { flex: 1; min-width: 140px; padding: 0 18px; gap: 16px; }
+      .hero-gallery { height: 410px; min-height: 0; grid-template-rows: minmax(0, 1.1fr) minmax(0, .9fr); gap: 8px; }
+      .hero-cell-label { right: 10px; bottom: 9px; left: 10px; font-size: 7px; letter-spacing: .1em; }
+      .hero-cell-label span:last-child { display: none; }
+      .play-button { width: 42px; height: 42px; }
+      .hero-stats { gap: 12px; margin-top: 32px; padding-top: 20px; }
+      .hero-stat { flex-direction: column; gap: 7px; }
+      .hero-stat strong { font-size: 25px; }
+      .hero-stat span { font-size: 9px; }
+      .works-intro { padding-top: 80px; }
+      .display-title { font-size: clamp(3.2rem, 16vw, 5.2rem); }
+      .category-nav { flex-wrap: nowrap; margin-right: -16px; padding-right: 16px; overflow-x: auto; scrollbar-width: none; }
+      .category-nav::-webkit-scrollbar { display: none; }
+      .category-nav a { flex-shrink: 0; }
+      .work-section { padding-bottom: 88px; }
+      .section-head { grid-template-columns: 46px 1fr; margin-bottom: 30px; }
+      .section-count { display: none; }
+      .section-head h2 { font-size: 31px; }
+      .section-head h2 small { font-size: 8px; letter-spacing: .12em; }
+      .work-grid { grid-template-columns: 1fr; gap: 32px; }
+      .work-card.feature, .panorama { grid-column: auto; }
+      .work-card figcaption { gap: 12px; }
+      .card-title { font-size: 13px; }
+      .card-meta { font-size: 8px; }
+      .drama-grid { gap: 34px 12px; }
+      .drama-info h3 { min-height: 0; font-size: 13px; line-height: 1.6; }
+      .drama-meta { flex-direction: column; gap: 5px; font-size: 8px; }
+      .film-index { top: 9px; left: 9px; font-size: 7px; }
+      .play-button { right: 10px; bottom: 10px; width: 38px; height: 38px; }
+      .poster-grid { grid-template-columns: 1fr; gap: 34px; }
+      .poster-grid .work-card, .poster-grid .portrait { grid-column: auto; max-width: none; }
+      .masonry { columns: 1; }
+      .masonry .work-card { margin-bottom: 32px; }
+      .education-item { grid-template-columns: 1fr; gap: 8px; }
+      .experience-card { grid-template-columns: 1fr; gap: 9px; padding: 22px; }
+      .contact-title { font-size: clamp(3.4rem, 17vw, 5.4rem); }
+      .contact-grid { grid-template-columns: 1fr; gap: 35px; margin-top: 58px; }
+      .contact-resume { grid-column: auto; }
+      .contact-resume .button { width: 100%; }
+      .footer { flex-direction: column; gap: 8px; margin-top: 64px; }
+      .lightbox { width: calc(100vw - 24px); }
+      .lightbox-close { top: 12px; right: 12px; }
+      .lightbox-caption { padding: 0 36px; font-size: 11px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .ticker-track { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="孙煜琰作品集首页">
+        <span class="brand-mark">SY</span>
+        <span class="brand-name">孙煜琰 / SUN YUYAN<small>AIGC VISUAL PORTFOLIO</small></span>
+      </a>
+      <nav class="nav-links" id="main-nav" aria-label="主导航">
+        <a class="nav-link active" href="#home">首页</a>
+        <a class="nav-link" href="#works">视觉作品</a>
+        <a class="nav-link" href="#drama">AI 短剧</a>
+        <a class="nav-link" href="#about">关于我</a>
+        <a class="nav-link" href="#contact">联系方式</a>
+      </nav>
+      <a class="header-resume" href="assets/sun-yuyan-resume.pdf" download="孙煜琰-AIGC制作简历.pdf">下载简历 <span aria-hidden="true">↓</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-heading">
+      <div class="hero-inner shell">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">孙煜琰 · Portfolio 2026</p>
+            <h1 class="hero-title" id="hero-heading"><span>让想象</span><span class="hero-serif">成为可见。</span></h1>
+            <p class="hero-role">AIGC VISUAL CREATOR / AI 漫剧制作</p>
+            <p class="hero-description">艺术学 × 音乐表演双背景，专注 AI 漫剧与视觉内容创作。从人物、场景资产到分镜、生成、剪辑与交付，让创意在完整流程中成为可见的叙事。</p>
+            <div class="hero-actions">
+              <a class="button button-accent" href="#drama">观看短剧 <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="#works">探索作品 <span class="arrow" aria-hidden="true">↘</span></a>
+            </div>
+            <p class="availability">现居杭州 · 求职意向 AIGC 制作</p>
+          </div>
+          <div class="hero-gallery" aria-label="精选作品">
+            <div class="hero-cell hero-cell-main">
+              <img src="assets/works/full/scene-2d-forest-camp.webp" alt="森林营地二维场景作品" width="4480" height="2560" fetchpriority="high">
+              <div class="hero-cell-label"><span>ENVIRONMENT / 2D-场景</span><span>SELECTED WORK 01</span></div>
+            </div>
+            <div class="hero-cell hero-character">
+              <img src="assets/works/thumb/character-realistic-female.webp" alt="仙侠女性人物三视图作品" width="1792" height="1024">
+              <div class="hero-cell-label"><span>CHARACTER / 真人-女</span><span>SELECTED WORK 02</span></div>
+            </div>
+            <a class="hero-cell" href="https://novelquickapp.com/s/1LcbNw5wI6U/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《天渊帝尊之这个大师兄不太正经》（新窗口打开）">
+              <img src="assets/works/dramas/drama-06-tianyuan-dizun.webp" alt="《天渊帝尊之这个大师兄不太正经》短剧封面" width="400" height="571">
+              <div class="hero-cell-label"><span>SHORT DRAMA / 观看短剧 ↗</span><span>FILM 06</span></div>
+            </a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="作品统计">
+          <div class="hero-stat"><strong>06</strong><span>AI 短剧作品 / FILMS</span></div>
+          <div class="hero-stat"><strong>24</strong><span>视觉与过程作品 / IMAGES</span></div>
+          <div class="hero-stat"><strong>04</strong><span>创作类别 / CATEGORIES</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="创作领域">
+      <div class="ticker-track" aria-hidden="true">
+        <div class="ticker-group"><span>人物资产设计</span><span>场景资产设计</span><span>AI 短剧制作</span><span>后期剪辑</span></div>
+        <div class="ticker-group"><span>人物资产设计</span><span>场景资产设计</span><span>AI 短剧制作</span><span>后期剪辑</span></div>
+      </div>
+    </div>
+
+    <div class="light-section" id="works">
+      <section class="works-intro shell" aria-labelledby="works-heading">
+        <div class="intro-grid">
+          <div>
+            <p class="section-kicker eyebrow"><b>01 /</b> SELECTED WORKS</p>
+            <h2 class="display-title" id="works-heading">视觉作品<em>与创作现场。</em></h2>
+          </div>
+          <p class="intro-note">从单帧视觉到连续叙事，收录 AIGC 制作中的关键能力。<strong>资产一致性、镜头语言与成片节奏</strong>，共同构成作品的完成度。点击任意作品可查看原比例大图。</p>
+        </div>
+        <nav class="category-nav" aria-label="作品分类">
+          <a href="#character"><span>01</span>人物资产</a>
+          <a href="#scene"><span>02</span>场景资产</a>
+          <a href="#drama"><span>03</span>短剧成片</a>
+          <a href="#other"><span>04</span>其他作品</a>
+        </nav>
+      </section>
+
+      <section class="work-section shell" id="character" aria-labelledby="character-heading">
+        <div class="section-head">
+          <span class="section-number">01 / 04</span>
+          <h2 id="character-heading">人物资产设计<small>CHARACTER ASSETS · 角色设定与一致性</small></h2>
+          <span class="section-count">09 IMAGES</span>
+        </div>
+        <div class="work-grid">
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1448/1086" type="button" data-full="assets/works/full/character-3d-female-modern.webp" data-title="3D-女1" aria-label="放大查看：3D-女1"><img src="assets/works/thumb/character-3d-female-modern.webp" alt="现代灰色上衣女性角色多视角设定" width="1448" height="1086" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-女1</span><span class="card-meta">3D CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:2276/1280" type="button" data-full="assets/works/full/character-3d-female-historical.webp" data-title="3D-女2" aria-label="放大查看：3D-女2"><img src="assets/works/thumb/character-3d-female-historical.webp" alt="白色古装女性角色多视角设定" width="2276" height="1280" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-女2</span><span class="card-meta">3D CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1672/941" type="button" data-full="assets/works/full/character-3d-male-black.webp" data-title="3D-男1" aria-label="放大查看：3D-男1"><img src="assets/works/thumb/character-3d-male-black.webp" alt="黑发黑西装男性角色多视角设定" width="1672" height="941" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-男1</span><span class="card-meta">3D CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1672/941" type="button" data-full="assets/works/full/character-3d-male-blonde.webp" data-title="3D-男2" aria-label="放大查看：3D-男2"><img src="assets/works/thumb/character-3d-male-blonde.webp" alt="金发西装男性角色多视角设定" width="1672" height="941" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-男2</span><span class="card-meta">3D CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card feature">
+            <button class="media-frame" style="--ratio:1792/1024" type="button" data-full="assets/works/full/character-realistic-ensemble.webp" data-title="真人-多人资产" aria-label="放大查看：真人-多人资产"><img src="assets/works/thumb/character-realistic-ensemble.webp" alt="四位古风人物组成的角色群像设定" width="1792" height="1024" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">真人-多人资产</span><span class="card-meta">REALISTIC ENSEMBLE</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1792/1024" type="button" data-full="assets/works/full/character-realistic-female.webp" data-title="真人-女" aria-label="放大查看：真人-女"><img src="assets/works/thumb/character-realistic-female.webp" alt="白色仙侠女性角色正侧背三视图" width="1792" height="1024" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">真人-女</span><span class="card-meta">REALISTIC CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1792/1024" type="button" data-full="assets/works/full/character-realistic-male.webp" data-title="真人-男" aria-label="放大查看：真人-男"><img src="assets/works/thumb/character-realistic-male.webp" alt="黑色古风男性角色正侧背三视图" width="1792" height="1024" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">真人-男</span><span class="card-meta">REALISTIC CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:5504/3072" type="button" data-full="assets/works/full/character-2d-female.webp" data-title="2D-女" aria-label="放大查看：2D-女"><img src="assets/works/thumb/character-2d-female.webp" alt="古风紫色长发女性角色的正侧背三视图与面部细节" width="5504" height="3072" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">2D-女</span><span class="card-meta">2D CHARACTER</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:2560/1440" type="button" data-full="assets/works/full/character-2d-male.webp" data-title="2D-男" aria-label="放大查看：2D-男"><img src="assets/works/thumb/character-2d-male.webp" alt="蓝色古风男性角色的正侧背三视图与表情" width="2560" height="1440" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">2D-男</span><span class="card-meta">2D CHARACTER</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="work-section shell" id="scene" aria-labelledby="scene-heading">
+        <div class="section-head">
+          <span class="section-number">02 / 04</span>
+          <h2 id="scene-heading">场景资产设计<small>ENVIRONMENT ASSETS · 空间与镜头视角</small></h2>
+          <span class="section-count">06 IMAGES</span>
+        </div>
+        <div class="work-grid">
+          <figure class="work-card feature">
+            <button class="media-frame" style="--ratio:3024/1296" type="button" data-full="assets/works/full/scene-3d-ancient-arena.webp" data-title="3D-场景" aria-label="放大查看：3D-场景"><img src="assets/works/thumb/scene-3d-ancient-arena.webp" alt="古代城墙与校场的三维场景" width="3024" height="1296" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-场景</span><span class="card-meta">3D ENVIRONMENT</span></figcaption>
+          </figure>
+          <figure class="work-card panorama">
+            <button class="media-frame" style="--ratio:3168/1344" type="button" data-full="assets/works/full/scene-3d-exhibition-panorama.webp" data-title="3D-场景全景图" aria-label="放大查看：3D-场景全景图"><img src="assets/works/thumb/scene-3d-exhibition-panorama.webp" alt="现代展陈空间的全景设定" width="3168" height="1344" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-场景全景图</span><span class="card-meta">3D PANORAMA</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:2520/1080" type="button" data-full="assets/works/full/scene-3d-interior-views.webp" data-title="3D-场景四视图" aria-label="放大查看：3D-场景四视图"><img src="assets/works/thumb/scene-3d-interior-views.webp" alt="现代室内空间正面侧面与背面四视图" width="2520" height="1080" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">3D-场景四视图</span><span class="card-meta">MULTI-VIEW ASSET</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1672/941" type="button" data-full="assets/works/full/scene-realistic-palace-reverse.webp" data-title="真人-场景反打" aria-label="放大查看：真人-场景反打"><img src="assets/works/thumb/scene-realistic-palace-reverse.webp" alt="红白金色调天宫内景的反打视角" width="1672" height="941" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">真人-场景反打</span><span class="card-meta">REVERSE SHOT</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1672/941" type="button" data-full="assets/works/full/scene-realistic-palace-front.webp" data-title="真人-场景正打" aria-label="放大查看：真人-场景正打"><img src="assets/works/thumb/scene-realistic-palace-front.webp" alt="红白金色调天宫内景的正打视角" width="1672" height="941" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">真人-场景正打</span><span class="card-meta">FRONTAL SHOT</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:4480/2560" type="button" data-full="assets/works/full/scene-2d-forest-camp.webp" data-title="2D-场景" aria-label="放大查看：2D-场景"><img src="assets/works/thumb/scene-2d-forest-camp.webp" alt="蓝色森林中的帐篷与篝火场景" width="4480" height="2560" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">2D-场景</span><span class="card-meta">2D ENVIRONMENT</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="drama-section" id="drama" aria-labelledby="drama-heading">
+      <div class="shell">
+        <div class="drama-heading-row">
+          <div class="section-head">
+            <span class="section-number">03 / 04</span>
+            <h2 id="drama-heading">AI 短剧成片<small>AIGC SHORT DRAMAS · 从视觉生成到完整叙事</small></h2>
+            <span class="section-count">06 FILMS</span>
+          </div>
+          <p class="drama-note">六部已发布短剧作品。点击封面或播放入口，将在新窗口跳转至红果短剧观看。</p>
+        </div>
+        <div class="drama-grid">
+          <a class="drama-card" href="https://novelquickapp.com/s/3kyTBF1skDc/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《寒门嫡女：携空间护母妹谋生计第一季》（新窗口打开）">
+            <div class="drama-poster"><img src="assets/works/dramas/drama-01-hanmen-dinu.webp" alt="《寒门嫡女：携空间护母妹谋生计第一季》短剧封面" width="400" height="571" loading="lazy" decoding="async"><span class="film-index">FILM / 01</span><span class="play-button" aria-hidden="true"></span></div>
+            <div class="drama-info"><h3>《寒门嫡女：携空间护母妹谋生计第一季》</h3><div class="drama-meta"><span>AIGC SHORT DRAMA</span><span>红果观看 ↗</span></div></div>
+          </a>
+          <a class="drama-card" href="https://novelquickapp.com/s/_6QyJFGBG2k/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《婚礼当天我改嫁百万摄影师》（新窗口打开）">
+            <div class="drama-poster"><img src="assets/works/dramas/drama-02-wedding-photographer.webp" alt="《婚礼当天我改嫁百万摄影师》短剧封面" width="400" height="572" loading="lazy" decoding="async"><span class="film-index">FILM / 02</span><span class="play-button" aria-hidden="true"></span></div>
+            <div class="drama-info"><h3>《婚礼当天我改嫁百万摄影师》</h3><div class="drama-meta"><span>AIGC SHORT DRAMA</span><span>红果观看 ↗</span></div></div>
+          </a>
+          <a class="drama-card" href="https://novelquickapp.com/s/sFUUsMlsse8/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《被挖灵脉后我飞升上仙》（新窗口打开）">
+            <div class="drama-poster"><img src="assets/works/dramas/drama-03-feisheng-shangxian.webp" alt="《被挖灵脉后我飞升上仙》短剧封面" width="400" height="571" loading="lazy" decoding="async"><span class="film-index">FILM / 03</span><span class="play-button" aria-hidden="true"></span></div>
+            <div class="drama-info"><h3>《被挖灵脉后我飞升上仙》</h3><div class="drama-meta"><span>AIGC SHORT DRAMA</span><span>红果观看 ↗</span></div></div>
+          </a>
+          <a class="drama-card" href="https://novelquickapp.com/s/1Qpuu1UM9_Y/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《大胤狂婿》（新窗口打开）">
+            <div class="drama-poster"><img src="assets/works/dramas/drama-04-dayin-kuangxu.webp" alt="《大胤狂婿》短剧封面" width="400" height="572" loading="lazy" decoding="async"><span class="film-index">FILM / 04</span><span class="play-button" aria-hidden="true"></span></div>
+            <div class="drama-info"><h3>《大胤狂婿》</h3><div class="drama-meta"><span>AIGC SHORT DRAMA</span><span>红果观看 ↗</span></div></div>
+          </a>
+          <a class="drama-card" href="https://novelquickapp.com/s/YH19FtD4pcA/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《巧手厨娘惹不起》（新窗口打开）">
+            <div class="drama-poster"><img src="assets/works/dramas/drama-05-chef-lady.webp" alt="《巧手厨娘惹不起》短剧封面" width="400" height="572" loading="lazy" decoding="async"><span class="film-index">FILM / 05</span><span class="play-button" aria-hidden="true"></span></div>
+            <div class="drama-info"><h3>《巧手厨娘惹不起》</h3><div class="drama-meta"><span>AIGC SHORT DRAMA</span><span>红果观看 ↗</span></div></div>
+          </a>
+          <a class="drama-card" href="https://novelquickapp.com/s/1LcbNw5wI6U/" target="_blank" rel="noopener noreferrer" aria-label="在红果短剧观看《天渊帝尊之这个大师兄不太正经》（新窗口打开）">
+            <div class="drama-poster"><img src="assets/works/dramas/drama-06-tianyuan-dizun.webp" alt="《天渊帝尊之这个大师兄不太正经》短剧封面" width="400" height="571" loading="lazy" decoding="async"><span class="film-index">FILM / 06</span><span class="play-button" aria-hidden="true"></span></div>
+            <div class="drama-info"><h3>《天渊帝尊之这个大师兄不太正经》</h3><div class="drama-meta"><span>AIGC SHORT DRAMA</span><span>红果观看 ↗</span></div></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="light-section">
+      <section class="work-section shell" id="other" aria-labelledby="other-heading">
+        <div class="section-head">
+          <span class="section-number">04 / 04</span>
+          <h2 id="other-heading">其他作品<small>PROCESS & EXPLORATIONS · 后期、建模与绘画</small></h2>
+          <span class="section-count">09 IMAGES</span>
+        </div>
+        <div class="masonry">
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:2355/1280" type="button" data-full="assets/works/full/process-editing-period-drama.webp" data-title="剪映工程截图1" aria-label="放大查看：后期制作剪映工程 01"><img src="assets/works/thumb/process-editing-period-drama.webp" alt="古装短剧剪辑与字幕工程界面" width="2355" height="1280" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">剪映工程截图1</span><span class="card-meta">EDITING PROCESS</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1496/1001" type="button" data-full="assets/works/full/process-editing-interior.webp" data-title="剪映工程截图2" aria-label="放大查看：后期制作剪映工程 02"><img src="assets/works/thumb/process-editing-interior.webp" alt="室内短剧的多轨剪辑工程界面" width="1496" height="1001" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">剪映工程截图2</span><span class="card-meta">EDITING PROCESS</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1920/1032" type="button" data-full="assets/works/full/process-editing-character.webp" data-title="剪映工程截图3" aria-label="放大查看：后期制作剪映工程 03"><img src="assets/works/thumb/process-editing-character.webp" alt="人物短剧的多轨剪辑工程界面" width="1920" height="1032" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">剪映工程截图3</span><span class="card-meta">EDITING PROCESS</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:2388/1668" type="button" data-full="assets/works/full/model-3d-print-rabbit.webp" data-title="建模及3D打印作品1" aria-label="放大查看：潮玩角色建模与 3D 打印 01"><img src="assets/works/thumb/model-3d-print-rabbit.webp" alt="兔耳潮玩角色的建模与 3D 打印过程" width="2388" height="1668" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">建模及3D打印作品1</span><span class="card-meta">3D PRINTING</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:2388/1668" type="button" data-full="assets/works/full/model-3d-print-elf.webp" data-title="建模3D打印作品2" aria-label="放大查看：小精灵角色建模与 3D 打印 02"><img src="assets/works/thumb/model-3d-print-elf.webp" alt="小精灵角色的建模与 3D 打印过程" width="2388" height="1668" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">建模3D打印作品2</span><span class="card-meta">3D PRINTING</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1696/790" type="button" data-full="assets/works/full/drawing-expression-study.webp" data-title="绘画作品1" aria-label="放大查看：角色表情绘画研究"><img src="assets/works/thumb/drawing-expression-study.webp" alt="三种动物角色表情的黑白绘画研究" width="1696" height="790" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">绘画作品1</span><span class="card-meta">EXPRESSION STUDY</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:914/1314" type="button" data-full="assets/works/full/drawing-classical-bust.webp" data-title="绘画作品2" aria-label="放大查看：石膏像素描练习"><img src="assets/works/thumb/drawing-classical-bust.webp" alt="女性石膏头像的黑白素描" width="914" height="1314" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">绘画作品2</span><span class="card-meta">DRAWING</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:1494/1194" type="button" data-full="assets/works/full/drawing-red-teapot.webp" data-title="绘画作品3" aria-label="放大查看：红色茶壶色彩静物"><img src="assets/works/thumb/drawing-red-teapot.webp" alt="红色茶壶与纸张组成的色彩静物绘画" width="1494" height="1194" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">绘画作品3</span><span class="card-meta">COLOR STUDY</span></figcaption>
+          </figure>
+          <figure class="work-card">
+            <button class="media-frame" style="--ratio:804/1110" type="button" data-full="assets/works/full/drawing-jewelry-study.webp" data-title="绘画作品4" aria-label="放大查看：珠宝与手材质绘画研究"><img src="assets/works/thumb/drawing-jewelry-study.webp" alt="手部与彩色珠宝材质的绘画研究" width="804" height="1110" loading="lazy" decoding="async"><span class="zoom-badge" aria-hidden="true">+</span></button>
+            <figcaption><span class="card-title">绘画作品4</span><span class="card-meta">MATERIAL STUDY</span></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="shell">
+        <div class="about-intro">
+          <p class="section-kicker eyebrow"><b>02 /</b> ABOUT ME</p>
+          <div>
+            <h2 class="about-quote" id="about-heading">“让技术服务于表达，<br>让每一个镜头都<br><em>言之有物</em>。”</h2>
+            <p class="about-description">跨艺术学与音乐表演的学习背景，让我同时关注视觉风格、叙事节奏与声音表达，并将它们落实到规范、可复用的制作流程。</p>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div>
+            <h3 class="about-block-title">EDUCATION / 教育背景</h3>
+            <article class="education-item"><time>2022.09 —<br>2025.06</time><div><h3>曲阜师范大学</h3><p>艺术学 · 硕士研究生</p><p class="rank">综合排名 6 / 22</p></div></article>
+            <article class="education-item"><time>2018.09 —<br>2022.06</time><div><h3>吉林师范大学</h3><p>音乐表演 · 本科</p><p class="rank">综合排名 1 / 105</p></div></article>
+          </div>
+          <div>
+            <h3 class="about-block-title">CAPABILITIES / 专业技能</h3>
+            <ul class="skill-list">
+              <li><span>01</span><div><h3>AIGC 全流程制作</h3><p>剧本拆解、人物与场景资产库、分镜与视频提示词、画面一致性控制。</p></div></li>
+              <li><span>02</span><div><h3>生成工具与视觉设计</h3><p>MJ、GPT、即梦、libtv；Photoshop、Illustrator。</p></div></li>
+              <li><span>03</span><div><h3>影视后期与声音</h3><p>Premiere、After Effects、FCP、达芬奇、剪映；剪辑、调色、字幕、混音。</p></div></li>
+              <li><span>04</span><div><h3>证书与办公协作</h3><p>CET4、Prompt Engineer 证书；Word、Excel、PowerPoint。</p></div></li>
+            </ul>
+          </div>
+        </div>
+        <div class="experience-grid">
+          <article class="experience-card"><time>2026.04 — 2026.11</time><div><h3>杭州云爻文化科技有限公司</h3><p>AI 漫剧制作 · 短剧生成、剪辑与标准化交付</p></div></article>
+          <article class="experience-card"><time>2025.04 — 2025.07</time><div><h3>新浪 · 山东站</h3><p>实习 · 账号运营、活动海报与 IP 形象制作</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="shell">
+        <div class="contact-top">
+          <p class="section-kicker eyebrow"><b>03 /</b> CONTACT</p>
+          <h2 class="contact-title" id="contact-heading">下一个故事，<em>一起生成。</em></h2>
+        </div>
+        <div class="contact-grid">
+          <div><span class="contact-label">PHONE / 电话</span><a class="contact-value" href="tel:15853102281">158 5310 2281</a><p class="contact-note">现居浙江杭州</p></div>
+          <div><span class="contact-label">EMAIL / 邮箱</span><a class="contact-value" href="mailto:1072006269@qq.com">1072006269@qq.com</a><p class="contact-note">求职意向：AIGC 制作</p></div>
+          <div class="contact-resume"><span class="contact-label">RESUME / 完整简历</span><a class="button button-dark" href="assets/sun-yuyan-resume.pdf" download="孙煜琰-AIGC制作简历.pdf">下载 PDF 简历 <span aria-hidden="true">↓</span></a></div>
+        </div>
+        <footer class="footer"><span>© 2026 SUN YUYAN · AIGC VISUAL PORTFOLIO</span><a class="back-top" href="#home">返回顶部 ↑</a></footer>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="作品大图预览">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张作品">←</button>
+    <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张作品">→</button>
+    <div class="lightbox-inner">
+      <div class="lightbox-stage"><img id="lightbox-image" alt=""></div>
+      <p class="lightbox-caption"><span id="lightbox-title"></span><span class="lightbox-count" id="lightbox-count"></span></p>
+    </div>
+  </dialog>
+
+  <script>
+    const progressBar = document.getElementById('progress-bar');
+    const menuButton = document.getElementById('menu-toggle');
+    const navigation = document.getElementById('main-nav');
+    const navLinks = [...document.querySelectorAll('.nav-link')];
+
+    function updateScrollUI() {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = `scaleX(${range > 0 ? Math.min(window.scrollY / range, 1) : 0})`;
+    }
+    window.addEventListener('scroll', updateScrollUI, { passive: true });
+    window.addEventListener('resize', updateScrollUI);
+    updateScrollUI();
+
+    function closeMenu() {
+      navigation.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.setAttribute('aria-label', '打开导航菜单');
+      document.body.classList.remove('nav-open');
+    }
+    menuButton.addEventListener('click', () => {
+      const opening = menuButton.getAttribute('aria-expanded') !== 'true';
+      navigation.classList.toggle('open', opening);
+      menuButton.setAttribute('aria-expanded', String(opening));
+      menuButton.setAttribute('aria-label', opening ? '关闭导航菜单' : '打开导航菜单');
+      document.body.classList.toggle('nav-open', opening);
+    });
+    navLinks.forEach(link => link.addEventListener('click', closeMenu));
+    window.addEventListener('resize', () => { if (window.innerWidth > 820) closeMenu(); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navigation.classList.contains('open')) closeMenu();
+    });
+
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      document.querySelectorAll('#home, #works, #drama, #about, #contact').forEach(section => sectionObserver.observe(section));
+    }
+
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImage = document.getElementById('lightbox-image');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxCount = document.getElementById('lightbox-count');
+    const artworkButtons = [...document.querySelectorAll('[data-full]')];
+    let currentArtwork = 0;
+
+    function renderArtwork(index) {
+      currentArtwork = (index + artworkButtons.length) % artworkButtons.length;
+      const item = artworkButtons[currentArtwork];
+      const thumbnail = item.querySelector('img');
+      lightboxImage.src = item.dataset.full;
+      lightboxImage.alt = thumbnail.alt;
+      lightboxTitle.textContent = item.dataset.title;
+      lightboxCount.textContent = `${String(currentArtwork + 1).padStart(2, '0')} / ${String(artworkButtons.length).padStart(2, '0')}`;
+    }
+    function openLightbox(index) {
+      renderArtwork(index);
+      lightbox.showModal();
+      document.body.classList.add('modal-open');
+    }
+    function closeLightbox() {
+      lightbox.close();
+      document.body.classList.remove('modal-open');
+    }
+    artworkButtons.forEach((button, index) => button.addEventListener('click', () => openLightbox(index)));
+    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightbox-prev').addEventListener('click', () => renderArtwork(currentArtwork - 1));
+    document.getElementById('lightbox-next').addEventListener('click', () => renderArtwork(currentArtwork + 1));
+    lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    lightbox.addEventListener('close', () => document.body.classList.remove('modal-open'));
+    lightbox.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') { event.preventDefault(); renderArtwork(currentArtwork - 1); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); renderArtwork(currentArtwork + 1); }
+    });
+  </script>
+</body>
+</html>
